@@ -1,0 +1,6 @@
+{{- $d := .Destination -}}
+{{- if and .Page.Params.numbered (strings.HasPrefix $d "#") -}}
+  {{- $n := partialCached "numbering.html" .Page .Page -}}
+  {{- if not (index $n (strings.TrimPrefix "#" $d)) -}}{{- errorf "%s: broken anchor %s" .Page.File.Path $d -}}{{- end -}}
+{{- end -}}
+<a href="{{ $d | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

@@ -1,0 +1,29 @@
+{{- /*
+  Auto numbering for pages with `numbered = true`.
+  h1 = Article, h2 = Section, h3 = Subsection (counted in document order).
+  A section before the first article is Section Zero.
+  Returns map: id -> dict(level, label, full, title)
+*/ -}}
+{{- $words := slice "Zero" "One" "Two" "Three" "Four" "Five" "Six" "Seven" "Eight" "Nine" "Ten" "Eleven" "Twelve" "Thirteen" "Fourteen" "Fifteen" "Sixteen" "Seventeen" "Eighteen" "Nineteen" "Twenty" -}}
+{{- $s := newScratch -}}
+{{- $s.Set "a" 0 -}}{{- $s.Set "s" -1 -}}{{- $s.Set "u" 0 -}}
+{{- $res := dict -}}
+{{- range partial "flatten-headings.html" .Fragments.Headings -}}
+  {{- $label := "" -}}{{- $path := "" -}}
+  {{- if eq .level 1 -}}
+    {{- $s.Add "a" 1 -}}{{- $s.Set "s" 0 -}}{{- $s.Set "u" 0 -}}
+    {{- $label = printf "Article %s" (index $words ($s.Get "a")) -}}
+    {{- $path = $label -}}
+  {{- else if eq .level 2 -}}
+    {{- $s.Add "s" 1 -}}{{- $s.Set "u" 0 -}}
+    {{- $label = printf "Section %s" (index $words ($s.Get "s")) -}}
+    {{- $path = $label -}}
+    {{- if gt ($s.Get "a") 0 -}}{{- $path = printf "Article %s, %s" (index $words ($s.Get "a")) $label -}}{{- end -}}
+  {{- else -}}
+    {{- $s.Add "u" 1 -}}
+    {{- $label = printf "Subsection %s" (index $words ($s.Get "u")) -}}
+    {{- $path = printf "Article %s, Section %s, %s" (index $words ($s.Get "a")) (index $words ($s.Get "s")) $label -}}
+  {{- end -}}
+  {{- $res = merge $res (dict .id (dict "level" .level "label" $label "path" $path "title" .title)) -}}
+{{- end -}}
+{{- return $res -}}

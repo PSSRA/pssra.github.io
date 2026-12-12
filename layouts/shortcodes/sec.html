@@ -1,0 +1,4 @@
+{{- /* {{< sec "id" >}} -> linked "Article Two, Section Two"; checked at build */ -}}
+{{- $id := .Get 0 -}}
+{{- $n := partialCached "numbering.html" .Page .Page -}}
+{{- with index $n $id -}}<a href="#{{ $id }}">{{ .path }}</a>{{- else -}}{{- errorf "%s: unknown anchor %q" $.Page.File.Path $id -}}{{- end -}}

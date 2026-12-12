@@ -103,3 +103,7 @@ username = "pugetsoundsra"
   [caches.images]
     dir = ':cacheDir/images'
 
+
+[markup.tableOfContents]
+  startLevel = 1
+  endLevel = 3

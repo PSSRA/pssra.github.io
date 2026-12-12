@@ -1,0 +1,7 @@
+{{- $n := dict -}}
+{{- if .Page.Params.numbered -}}{{- $n = partialCached "numbering.html" .Page .Page -}}{{- end -}}
+{{- with index $n .Anchor -}}
+<h{{ $.Level }} id="{{ $.Anchor }}">{{ upper .label }}: {{ $.Text | safeHTML }} <a href="#{{ $.Anchor }}">🔗</a></h{{ $.Level }}>
+{{- else -}}
+<h{{ .Level }} id="{{ .Anchor }}"{{ range $k, $v := .Attributes }}{{ if ne $k "id" }} {{ $k }}="{{ $v }}"{{ end }}{{ end }}>{{ .Text | safeHTML }}</h{{ .Level }}>
+{{- end -}}
