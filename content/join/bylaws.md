@@ -178,7 +178,7 @@ Chapter Officers must, at time of taking office, be members of the national Orga
 
 If any of the Offices of the CCC become vacant via resignation or expulsion, an interim member may be appointed to the office without election by remaining CCC members. Interim CCC members are subject to the same requirements as permanent members. Interim members may themselves call for an election to become permanent, or other full members of the Chapter may receive nominations or self-nominate and call for an election to replace them in the role, at any time, to be held within 30 days.
 
-Officers of the CCC shall be elected by **approval vote** of national members of the Chapter (those in good standing with the Organization and appearing on the last Roster provided from the Organization to the Chapter Secretary). The candidate who receives the most approvals will obtain the position for a term of no less than one year. (Local comrades of the Chapter will not vote on these offices.) These Officers may continue to serve past one year at their discretion if no other members wish to be nominated or self-nominate for the role. Elections shall be held within 30 days if more than one member wishes to serve in the role at any time following the one year mark of the prior election for that role.
+{{< anchor "ccc-election" >}}Officers of the CCC shall be elected by **approval vote** of national members of the Chapter (those in good standing with the Organization and appearing on the last Roster provided from the Organization to the Chapter Secretary). The candidate who receives the most approvals will obtain the position for a term of no less than one year. (Local comrades of the Chapter will not vote on these offices.) These Officers may continue to serve past one year at their discretion if no other members wish to be nominated or self-nominate for the role. Elections shall be held within 30 days if more than one member wishes to serve in the role at any time following the one year mark of the prior election for that role.
 
 Individuals may hold more than one interim CCC role, or one interim and one permanent role, but not more than one permanent role.
 
@@ -214,7 +214,7 @@ Chapter Representatives may only access Organization membership records or Chapt
 
 ### REPRESENTATIVE APPOINTMENT {#representative-appointment}
 
-1. **Regional administrators** will be elected by approval vote by the full members and full local comrades of that region following the same procedures as for CCC Officers, specified in Article 4, Section 2, paragraph 4. In the event of a vacancy before a vote can be held, an interim regional administrator may be appointed by an approval vote of the combined CCC and CRC. 
+1. **Regional administrators** will be elected by approval vote by the full members and full local comrades of that region following the same procedures as for CCC Officers, specified in {{< sec "ccc-election" "digits" >}}. In the event of a vacancy before a vote can be held, an interim regional administrator may be appointed by an approval vote of the combined CCC and CRC. 
 2. Members working in organizing or administrative capacities with the National level of the Organization will be selected according to the relevant procedures of the Organization. If the Chapter is to nominate members to serve in these positions, nominations will be determined by an approval vote of the combined CCC and CRC.
 3. Committee Chairs and other Representatives will be appointed by approval vote of the combined CCC and CRC.
 

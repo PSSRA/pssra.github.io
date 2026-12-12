@@ -37,3 +37,5 @@ Or have the number written for you (renders a link, e.g. "Article Five, Section 
 ```
 
 A link or `sec` pointing at a missing anchor fails the build.
+
+Reference a specific paragraph: put `{{< anchor "name" >}}` at the start of the paragraph, then cite it with `{{< sec "name" >}}` ("Article Four, Section Two, paragraph 4") or `{{< sec "name" "digits" >}}` ("Article 4, Section 2, paragraph 4"). A paragraph is a blank-line-separated block, counted from the heading it falls under (a list counts as one).

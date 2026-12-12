@@ -9,21 +9,44 @@
 {{- $s.Set "a" 0 -}}{{- $s.Set "s" -1 -}}{{- $s.Set "u" 0 -}}
 {{- $res := dict -}}
 {{- range partial "flatten-headings.html" .Fragments.Headings -}}
-  {{- $label := "" -}}{{- $path := "" -}}
+  {{- $label := "" -}}{{- $path := "" -}}{{- $dpath := "" -}}
   {{- if eq .level 1 -}}
     {{- $s.Add "a" 1 -}}{{- $s.Set "s" 0 -}}{{- $s.Set "u" 0 -}}
     {{- $label = printf "Article %s" (index $words ($s.Get "a")) -}}
     {{- $path = $label -}}
+    {{- $dpath = printf "Article %d" ($s.Get "a") -}}
   {{- else if eq .level 2 -}}
     {{- $s.Add "s" 1 -}}{{- $s.Set "u" 0 -}}
     {{- $label = printf "Section %s" (index $words ($s.Get "s")) -}}
     {{- $path = $label -}}
     {{- if gt ($s.Get "a") 0 -}}{{- $path = printf "Article %s, %s" (index $words ($s.Get "a")) $label -}}{{- end -}}
+    {{- $dpath = printf "Section %d" ($s.Get "s") -}}
+    {{- if gt ($s.Get "a") 0 -}}{{- $dpath = printf "Article %d, %s" ($s.Get "a") $dpath -}}{{- end -}}
   {{- else -}}
     {{- $s.Add "u" 1 -}}
     {{- $label = printf "Subsection %s" (index $words ($s.Get "u")) -}}
     {{- $path = printf "Article %s, Section %s, %s" (index $words ($s.Get "a")) (index $words ($s.Get "s")) $label -}}
+    {{- $dpath = printf "Article %d, Section %d, Subsection %d" ($s.Get "a") ($s.Get "s") ($s.Get "u") -}}
   {{- end -}}
-  {{- $res = merge $res (dict .id (dict "level" .level "label" $label "path" $path "title" .title)) -}}
+  {{- $res = merge $res (dict .id (dict "level" .level "label" $label "path" $path "dpath" $dpath "title" .title)) -}}
+{{- end -}}
+{{- /* paragraphs: blank-line-separated blocks after a heading; named by {{< anchor "id" >}} */ -}}
+{{- $cur := dict -}}{{- $pn := 0 -}}
+{{- range split (replaceRE `\r\n` "\n" .RawContent) "\n\n" -}}
+  {{- $b := trim . "\n " -}}
+  {{- if not $b -}}{{- continue -}}{{- end -}}
+  {{- if findRE `^#{1,6} ` $b -}}
+    {{- $m := findRESubmatch `\{#([^}]+)\}\s*$` $b -}}
+    {{- $cur = dict -}}{{- $pn = 0 -}}
+    {{- with $m -}}{{- $cur = index $res (index (index . 0) 1 | string) | default dict -}}{{- end -}}
+  {{- else -}}
+    {{- $pn = add $pn 1 -}}
+    {{- range findRESubmatch `\{\{< anchor "([^"]+)" >\}\}` $b -}}
+      {{- $aid := index . 1 | string -}}
+      {{- if $cur -}}
+        {{- $res = merge $res (dict $aid (dict "level" 4 "label" (printf "paragraph %d" $pn) "path" (printf "%s, paragraph %d" $cur.path $pn) "dpath" (printf "%s, paragraph %d" $cur.dpath $pn) "title" "")) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}
 {{- return $res -}}

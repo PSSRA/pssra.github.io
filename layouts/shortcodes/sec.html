@@ -1,4 +1,4 @@
-{{- /* {{< sec "id" >}} -> linked "Article Two, Section Two"; checked at build */ -}}
+{{- /* {{< sec "id" >}} -> linked "Article Two, Section Two"; {{< sec "id" "digits" >}} -> "Article 2, Section 2". Checked at build. */ -}}
 {{- $id := .Get 0 -}}
 {{- $n := partialCached "numbering.html" .Page .Page -}}
-{{- with index $n $id -}}<a href="#{{ $id }}">{{ .path }}</a>{{- else -}}{{- errorf "%s: unknown anchor %q" $.Page.File.Path $id -}}{{- end -}}
+{{- with index $n $id -}}<a href="#{{ $id }}">{{ if eq ($.Get 1) "digits" }}{{ .dpath }}{{ else }}{{ .path }}{{ end }}</a>{{- else -}}{{- errorf "%s: unknown anchor %q" $.Page.File.Path $id -}}{{- end -}}
