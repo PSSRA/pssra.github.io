@@ -20,7 +20,7 @@ Headings are numbered automatically by level: `#` Article, `##` Section, `###` S
 ## EVENT PLANNING {#event-planning}
 ```
 
-This renders as `SECTION TWO: EVENT PLANNING`. A `##` before the first `#` is Section Zero. Reordering headings renumbers everything.
+This renders as `SECTION TWO: EVENT PLANNING`, with the whole heading as a link to itself. A `##` before the first `#` is Section Zero. Reordering headings renumbers everything.
 
 Anchors are names, never numbers. If `{#id}` is omitted, Hugo generates one from the title, so changing the title changes the anchor.
 
