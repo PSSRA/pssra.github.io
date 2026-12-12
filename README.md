@@ -8,3 +8,32 @@
 ## New pages
 
 New pages should go in the `/content` folder; see existing markdown pages for an example. Those in `/content` will not be automatically linked anywhere, those in the `/content/join` folder will appear on the join info page (which itself is not linked from index).
+
+
+## Bylaws headings and references
+
+Applies to `content/join/bylaws.md` only (front matter `numbered = true`).
+
+Headings are numbered automatically by level: `#` Article, `##` Section, `###` Subsection. Do not type the number. Write the title in caps with a named anchor:
+
+```
+## EVENT PLANNING {#event-planning}
+```
+
+This renders as `SECTION TWO: EVENT PLANNING`. A `##` before the first `#` is Section Zero. Reordering headings renumbers everything.
+
+Anchors are names, never numbers. If `{#id}` is omitted, Hugo generates one from the title, so changing the title changes the anchor.
+
+Reference a heading with a normal link, using custom text:
+
+```
+[CCC](#chapter-central-committee)
+```
+
+Or have the number written for you (renders a link, e.g. "Article Five, Section Two"):
+
+```
+{{< sec "event-planning" >}}
+```
+
+A link or `sec` pointing at a missing anchor fails the build.
