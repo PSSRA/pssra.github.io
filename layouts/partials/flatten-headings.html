@@ -1,0 +1,9 @@
+{{- /* flatten nested Fragments headings into document order: slice of dicts */ -}}
+{{- $out := slice -}}
+{{- range . -}}
+  {{- $out = $out | append (dict "id" .ID "level" .Level "title" .Title) -}}
+  {{- with .Headings -}}
+    {{- $out = $out | append (partial "flatten-headings.html" .) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}
